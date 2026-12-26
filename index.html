@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="google-site-verification" content="SEhKhfK2mAsv8wt6m5_qC4GY_d-k059UcQ5ZoAA4A4Q" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:radial-gradient(circle,#0d3544,#030f1c);color:#fff;min-height:100vh;overflow-x:hidden;box-shadow:inset 0 0 60px rgba(255,215,0,.12)}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:2}
+.tinsel{position:fixed;top:0;left:0;width:100%;height:14px;z-index:10;background:repeating-linear-gradient(90deg,#064e3b 0,#10b981 8px,#ffd700 16px,#064e3b 24px);border-bottom:2px dashed #ffd700;display:flex;justify-content:space-around}
+.bulb{width:12px;height:18px;border-radius:50%;margin-top:10px;animation:g 1.2s infinite alternate}
+.bulb:nth-child(odd){background:#ff4d4d;box-shadow:0 0 12px #ff4d4d}.bulb:nth-child(even){background:#ffd700;box-shadow:0 0 12px #ffd700;animation-delay:.6s}
+@keyframes g{to{opacity:.3;transform:scale(.85)}}
+.top-btn{position:fixed;top:24px;z-index:20;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;height:44px;border-radius:99px;cursor:pointer;backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center}
+.snd{right:16px;width:44px;font-size:1.2rem}.back{left:16px;padding:0 16px;font-size:.92rem;font-weight:600;display:none}
+.dec{position:fixed;pointer-events:none;z-index:1;font-size:clamp(2rem,5vw,3.2rem);opacity:.35;animation:flt 5s ease-in-out infinite}
+.d1{top:12%;left:6%}.d2{top:14%;right:8%;animation-delay:1.2s}.d3{bottom:16%;left:7%;animation-delay:2.4s}.d4{bottom:18%;right:6%;animation-delay:3.6s}
+@keyframes flt{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+.drifts{position:fixed;bottom:0;left:0;width:100%;height:70px;pointer-events:none;z-index:1;background:radial-gradient(ellipse 60% 100% at 20% 100%,rgba(226,232,240,.14) 0,transparent 70%),radial-gradient(ellipse 70% 100% at 80% 100%,rgba(255,255,255,.16) 0,transparent 70%);border-bottom:3px solid rgba(255,255,255,.25)}
+.wrap{position:relative;z-index:5;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:75px 16px}
+.scr{width:100%;max-width:650px;text-align:center;transition:.5s cubic-bezier(.22,1,.36,1)}
+.out{opacity:0;transform:translateY(-35px) scale(.95);pointer-events:none}.hid{display:none}.in{opacity:0;transform:translateY(35px) scale(.95)}
+.badge{display:inline-block;padding:6px 18px;border-radius:99px;background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.45);color:#ffd700;font-size:.85rem;font-weight:700;margin-bottom:16px;text-transform:uppercase}
+h1{font-size:clamp(3.2rem,10vw,5.5rem);line-height:1.05;background:linear-gradient(135deg,#fff,#ffd700,#ff9e00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px}
+.sub{color:#cbd5e1;font-size:1.08rem;margin-bottom:24px}.timer{display:flex;justify-content:center;gap:10px;margin-bottom:26px}
+.t-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px 14px;min-width:68px}
+.t-num{font-size:1.5rem;font-weight:800;color:#ffd700}.t-lbl{font-size:.7rem;color:#94a3b8;text-transform:uppercase;margin-top:4px}
+.menu{display:flex;flex-direction:column;gap:12px;align-items:center}
+.btn{cursor:pointer;border:none;border-radius:16px;padding:15px 28px;font-size:1.05rem;font-weight:700;transition:.25s;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:310px}
+.b-start{background:linear-gradient(135deg,#ffd700,#f59e0b);color:#111;padding:16px 32px;font-size:1.12rem}
+.b-qmenu{background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.5);color:#7dd3fc}
+.b-pred{background:rgba(255,255,255,.09);border:1px solid rgba(255,215,0,.4);color:#ffd700;font-size:.98rem}
+.stat{margin-top:22px;font-size:.88rem;color:#94a3b8}.stat b{color:#ffd700}
+.box{background:rgba(15,35,52,.75);backdrop-filter:blur(16px);border:1px solid rgba(255,215,0,.28);border-radius:24px;padding:26px 20px}
+.row{display:flex;gap:10px;margin-top:16px}
+input,select,textarea{background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.15);border-radius:14px;padding:13px 15px;color:#fff;font-size:1rem;outline:none}
+input{flex:1;min-width:0}select{width:95px;font-weight:700;color:#ffd700}textarea{width:100%;height:165px;resize:vertical;margin-top:12px}
+.meta{display:flex;justify-content:space-between;font-size:.84rem;color:#94a3b8;margin:8px 4px 18px}.tools{display:flex;gap:14px}
+.lnk{cursor:pointer;font-weight:600}.pst{color:#38bdf8}.clr{color:#fca5a5}
+.btns{display:flex;flex-direction:column;gap:12px;align-items:center}.btns .btn{max-width:260px}
+.b-pack{background:#ef4444;color:#fff}.b-dl{background:#10b981;color:#fff;display:none}.b-sh{background:#3b82f6;color:#fff;display:none}
+.b-qr{background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff}.msg{margin-top:14px;font-weight:600;min-height:22px}
+.qr-res{display:none;margin-top:18px;flex-direction:column;align-items:center;gap:14px}.qr-pic{background:#fff;padding:12px;border-radius:16px}
+.modal{display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px}
+.m-card{background:linear-gradient(145deg,#0f2942,#071626);border:2px solid #ffd700;border-radius:24px;padding:26px 22px;max-width:350px;width:100%;text-align:center}
+.m-btns{display:flex;gap:10px;justify-content:center}.m-btns .btn{width:auto;padding:11px 18px;font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="tinsel" id="tinsel"></div><button class="top-btn back" id="bk" onclick="goHome()">← Назад</button><button class="top-btn snd" id="snd" onclick="tglSnd()">🔇</button>
+<div class="dec d1">🎄</div><div class="dec d2">✨</div><div class="dec d3">🎁</div><div class="dec d4">❄️</div><div class="drifts"></div><canvas id="snow"></canvas>
+<div class="wrap">
+<div id="s1" class="scr">
+<div class="badge">✨ Праздничный выпуск ✨</div><h1>2027 ГОД</h1><p class="sub">Запакуй текст в файл или преврати его в QR-код за пару секунд.</p>
+<div class="timer" id="tmr"><div class="t-box"><div class="t-num" id="d">00</div><div class="t-lbl">Дней</div></div><div class="t-box"><div class="t-num" id="h">00</div><div class="t-lbl">Часов</div></div><div class="t-box"><div class="t-num" id="m">00</div><div class="t-lbl">Минут</div></div><div class="t-box"><div class="t-num" id="s">00</div><div class="t-lbl">Секунд</div></div></div>
+<div class="menu"><button class="btn b-start" onclick="openScr('s2')">📦 Запаковать текст</button><button class="btn b-qmenu" onclick="openScr('s3')">🔗 Сделать QR-код из текста</button><button class="btn b-pred" onclick="pred()">🔮 Новогоднее предсказание 2027</button></div>
+<div class="stat">📦 Запаковано вами файлов: <b id="fcnt">0</b></div>
+</div>
+<div id="s2" class="scr hid">
+<div class="box"><h2 style="color:#ffd700">📦 Упаковщик текста</h2>
+<div class="row"><input id="fname" type="text" placeholder="Имя файла"><select id="ext"><option value=".txt">.txt</option><option value=".conf">.conf</option><option value=".json">.json</option></select></div>
+<textarea id="txt" oninput="cnt()" placeholder="Введи или вставь сюда любой текст..."></textarea>
+<div class="meta"><span id="char">Символов: 0</span><div class="tools"><span class="lnk pst" onclick="pst('txt')">📋 Вставить</span><span class="lnk clr" onclick="rst()">✖ Очистить</span></div></div>
+<div class="btns"><button id="pk" class="btn b-pack" onclick="pack()">🎀 Запаковать</button><button id="dl" class="btn b-dl" onclick="save()">📥 Скачать</button><button id="sh" class="btn b-sh" onclick="shr()">📤 Поделиться</button></div>
+<div id="msg" class="msg"></div></div>
+</div>
+<div id="s3" class="scr hid">
+<div class="box" style="border-color:rgba(56,189,248,.4)"><h2 style="color:#38bdf8">🔗 Текст в QR-код</h2>
+<textarea id="qtxt" placeholder="Введи ссылку, пароль или текст для QR-кода..."></textarea>
+<div class="meta"><span>Макс. 2500 символов</span><div class="tools"><span class="lnk pst" onclick="pst('qtxt')">📋 Вставить</span><span class="lnk clr" onclick="rstQr()">✖ Очистить</span></div></div>
+<div class="btns"><button class="btn b-qr" onclick="mkQr()">✨ Создать QR-код</button></div>
+<div id="qmsg" class="msg"></div>
+<div id="qres" class="qr-res"><div class="qr-pic"><img id="qimg" src="" alt="QR" style="width:200px;height:200px;display:block"></div><button class="btn" style="background:#10b981;color:#fff;max-width:240px" onclick="dlQr()">📥 Скачать QR (PNG)</button></div></div>
+</div>
+</div>
+<div id="pmod" class="modal" onclick="if(event.target===this)this.style.display='none'"><div class="m-card"><div style="font-size:2.5rem;margin-bottom:8px">🔮</div><h3 style="color:#ffd700;margin-bottom:12px">Предсказание на 2027</h3><p id="ptxt" style="color:#f1f5f9;line-height:1.5;margin-bottom:20px"></p><div class="m-btns"><button class="btn" style="background:#ffd700;color:#111" onclick="pred()">🔄 Ещё</button><button class="btn" style="background:rgba(255,255,255,.15);color:#fff" onclick="document.getElementById('pmod').style.display='none'">Закрыть</button></div></div></div>
+<script>
+const qs=document.createElement('script');qs.src=['https:','','cdn.jsdelivr.net','npm','qrious@4.0.2','dist','qrious.min.js'].join('/');document.head.appendChild(qs);
+const t=document.getElementById('tinsel');for(let i=0;i<Math.floor(innerWidth/45);i++)t.innerHTML+='<div class="bulb"></div>';
+const c=document.getElementById('snow'),x=c.getContext('2d');let w=c.width=innerWidth,h=c.height=innerHeight;onresize=()=>{w=c.width=innerWidth;h=c.height=innerHeight};
+const f=Array.from({length:85},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*3+1,v:Math.random()*1.2+.5}));let spk=new Array();
+document.addEventListener('pointerdown',e=>{for(let i=0;i<18;i++){const a=Math.random()*6.28,v=Math.random()*4+1.5;spk.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:i%2?'#ffd700':'#38bdf8'})}});
+(function loop(){x.clearRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.75)';f.forEach(p=>{x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();p.y+=p.v;if(p.y>h)p.y=-5});spk=spk.filter(s=>s.l>0);spk.forEach(s=>{x.globalAlpha=s.l;x.fillStyle=s.c;x.beginPath();x.arc(s.x,s.y,2.5,0,7);x.fill();s.x+=s.vx;s.y+=s.vy;s.vy+=.08;s.l-=.03});x.globalAlpha=1;requestAnimationFrame(loop)})();
+let actx,iv,on=false;
+function tglSnd(){const b=document.getElementById('snd');on=!on;b.textContent=on?'🔊':'🔇';if(!on){clearInterval(iv);return}actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const raw="659:1 659:1 659:1 587:1 523:2 587:2 659:3 0:1 659:1 659:1 659:1 587:1 523:2 587:2 494:3 0:1 587:1 587:1 587:1 523:1 494:2 523:2 587:3 0:1 523:1 494:1 440:1 494:1 523:2 587:2 659:3 0:1 659:1 659:1 659:1 587:1 523:2 587:2 494:3 0:1 587:1 587:1 587:1 523:1 494:2 523:2 587:3 0:1 587:1 587:1 587:1 523:1 494:2 523:2 440:3 0:1 440:1 494:1 523:1 587:1 659:2 587:2 523:4 0:2";const mel=raw.split(' ').map(s=>s.split(':').map(Number));let idx=0,wait=0;iv=setInterval(()=>{if(wait-->0)return;const[freq,dur]=mel[idx++%mel.length];wait=dur-1;if(!freq)return;const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.08,actx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+.55);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.55)},155)}
+function updTmr(){const diff=new Date('2027-01-01T00:00:00')-new Date();if(diff<=0){document.getElementById('tmr').innerHTML='🎉 С Новым 2027 Годом! 🎉';return}const p=n=>String(Math.floor(n)).padStart(2,'0');document.getElementById('d').textContent=p(diff/864e5);document.getElementById('h').textContent=p((diff/36e5)%24);document.getElementById('m').textContent=p((diff/6e4)%60);document.getElementById('s').textContent=p((diff/1e3)%60)}updTmr();setInterval(updTmr,1000);
+let fc=Number(localStorage.getItem('fc27_my')||0);document.getElementById('fcnt').textContent=fc;let cur='s1';
+function sw(from,to,showBk){const a=document.getElementById(from),b=document.getElementById(to);a.classList.add('out');document.getElementById('bk').style.display=showBk?'flex':'none';setTimeout(()=>{a.classList.add('hid');a.classList.remove('out');b.classList.remove('hid');b.classList.add('in');requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.remove('in')))},420);cur=to}
+function openScr(id){sw('s1',id,true)}function goHome(){sw(cur,'s1',false)}
+function cnt(){document.getElementById('char').textContent='Символов: '+document.getElementById('txt').value.length}
+async function pst(id){try{document.getElementById(id).value=await navigator.clipboard.readText();if(id==='txt')cnt()}catch(e){alert('Разреши вставку в браузере или вставь вручную')}}
+function rst(){document.getElementById('txt').value='';document.getElementById('fname').value='';document.getElementById('msg').textContent='';document.getElementById('pk').style.display='inline-flex';document.getElementById('dl').style.display='none';document.getElementById('sh').style.display='none';cnt()}
+function rstQr(){document.getElementById('qtxt').value='';document.getElementById('qmsg').textContent='';document.getElementById('qres').style.display='none'}
+let data='',fileName='text_2027.txt';
+function pack(){const v=document.getElementById('txt').value,fn=document.getElementById('fname').value.trim(),ex=document.getElementById('ext').value,m=document.getElementById('msg');if(!v.trim()){m.style.color='#fca5a5';m.textContent='⚠️ Сначала введи текст!';return}data=v;fileName=(fn?fn.replace(/[\\/:*?"<>|]/g,'_'):'text_2027')+ex;m.style.color='#6ee7b7';m.textContent='✅ Файл «'+fileName+'» запакован!';document.getElementById('pk').style.display='none';document.getElementById('dl').style.display='inline-flex';document.getElementById('sh').style.display='inline-flex';fc++;localStorage.setItem('fc27_my',fc);document.getElementById('fcnt').textContent=fc}
+function getBlob(){return new Blob(['\uFEFF'+data],{type:'text/plain;charset=utf-8'})}
+function save(){const a=document.createElement('a');a.href=URL.createObjectURL(getBlob());a.download=fileName;a.click()}
+async function shr(){const f=new File([getBlob()],fileName,{type:'text/plain'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:fileName})}catch(e){}}else if(navigator.share){try{await navigator.share({title:fileName,text:data})}catch(e){}}else{save()}}
+const preds=["✨ В 2027 году тебя ждёт неожиданный денежный бонус или крутой подарок!","🚀 Твоя самая смелая идея выстрелит уже в первые месяцы 2027 года!","🌍 В 2027 году откроются все двери — жди ярких поездок и новых знакомств!","🍀 Удача будет на твоей стороне: всё, за что возьмёшься, получится легко!","💎 2027 год принесёт крутые перемены к лучшему и исполнение заветной мечты!","🔥 Твоей энергии хватит на всё: впереди год больших побед и громких успехов!","🎁 Готовься принимать приятные сюрпризы — судьба приготовила для тебя кое-что особенное!"];
+function pred(){document.getElementById('ptxt').textContent=preds[Math.floor(Math.random()*preds.length)];document.getElementById('pmod').style.display='flex'}
+let qrMode='local',qrUrl='';
+function mkQr(){const v=document.getElementById('qtxt').value.trim(),m=document.getElementById('qmsg'),r=document.getElementById('qres'),img=document.getElementById('qimg');if(!v){m.style.color='#fca5a5';m.textContent='⚠️ Введи текст или ссылку!';r.style.display='none';return}if(v.length>2500){m.style.color='#fca5a5';m.textContent='⚠️ Слишком длинный текст (макс. 2500 символов)';r.style.display='none';return}m.textContent='';if(typeof QRious!=='undefined'){qrMode='local';const qr=new QRious({value:v,size:250,padding:10});img.src=qr.toDataURL('image/png')}else{qrMode='net';qrUrl=['https:','','https://qrserver.com','v1','create-qr-code','?size=250x250&data='].join('/')+encodeURIComponent(v);img.src=qrUrl}r.style.display='flex'}
+async function dlQr(){if(qrMode==='local'){const a=document.createElement('a');a.href=document.getElementById('qimg').src;a.download='qr_2027.png';a.click();return}try{const resp=await fetch(qrUrl),blob=await resp.blob(),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='qr_2027.png';a.click()}catch(e){window.open(qrUrl,'_blank')}}
+</script>
+</body>
+</html>
